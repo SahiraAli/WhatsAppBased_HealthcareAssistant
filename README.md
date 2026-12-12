@@ -101,6 +101,17 @@ PORT=4011
 DEBUG=false
 ```
 
+### Local MinIO storage
+
+The app uses boto3 for S3-compatible object storage. For a local MinIO server,
+set `S3_ENDPOINT_URL` to the MinIO endpoint (usually `http://localhost:9000`)
+and set `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and
+`AWS_REGION` to values configured in MinIO. Create the bucket in MinIO before
+using the app. Leave `S3_ENDPOINT_URL` unset when connecting to AWS S3.
+
+If the app itself runs inside Docker, use the MinIO service/container hostname
+instead of `localhost` (for example, `http://minio:9000`).
+
 ## Dependencies
 
 - **FastAPI**: Modern, fast web framework for building APIs
